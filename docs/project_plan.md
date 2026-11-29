@@ -68,8 +68,9 @@ Design artifacts for /docs (pick at least 2):
 #   Task                                                        Owner   Target  Status       Evidence
 --  ----------------------------------------------------------  ------  ------  -----------  --------
 1   Create repo, give instructor viewer access, add /docs       ___     Nov 18  Not started  ___
-2   Finalize roles and Section 3 decisions                      All     Nov 19  Not started  ___
-3   Finish Project Plan and 2 design artifacts                  ___     Nov 19  Not started  ___
+2   Finalize roles and Section 3 decisions                      All     Nov 19  Completed     ___
+3   Finish Project Plan                                         Erich   Nov 19  Completed
+4   Finish Pseudocode                                           ___     Nov 19  Not started  ___
 4   Board and square data structures (Part 1)                   ___     Nov 21  Not started  ___
 5   Chance/Community Chest decks with discard and reshuffle     ___     Nov 22  Not started  ___
 6   Turn engine: dice, doubles, movement, cards (Part 2)        ___     Nov 25  Not started  ___
