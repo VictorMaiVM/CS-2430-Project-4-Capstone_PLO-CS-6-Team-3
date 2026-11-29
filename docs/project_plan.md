@@ -67,17 +67,17 @@ Design artifacts for /docs (pick at least 2):
 ============== 5. Task Breakdown =========================
 #   Task                                                        Owner   Target  Status       Evidence
 --  ----------------------------------------------------------  ------  ------  -----------  --------
-1   Create repo, give instructor viewer access, add /docs       ___     Nov 18  Not started  ___
+1   Create repo, give instructor viewer access, add /docs       All     Nov 18  Not started  ___
 2   Finalize roles and Section 3 decisions                      All     Nov 19  Completed     ___
 3   Finish Project Plan                                         Erich   Nov 19  Completed
 4   Finish Pseudocode                                           ___     Nov 19  Not started  ___
 4   Board and square data structures (Part 1)                   ___     Nov 21  Not started  ___
 5   Chance/Community Chest decks with discard and reshuffle     ___     Nov 22  Not started  ___
 6   Turn engine: dice, doubles, movement, cards (Part 2)        ___     Nov 25  Not started  ___
-7   Unit tests for edge cases in Test Plan                      ___     Nov 25  Not started  ___
-8   Jail strategies A and B (Part 3)                            ___     Nov 27  Not started  ___
+7   Unit tests for edge cases in Test Plan                      Dom     Nov 25  InProgress   PythonFiles/test_project4.py (16/18 passed)
+8   Jail strategies A and B (Part 3)                        Dom/Victor  Nov 27  Completed    engine.py; jail tests passed after fixes
 9   Batch runner and CSV output for 80 datasets (Part 4)        ___     Nov 29  Not started  ___
-10  Run summary output (Part 5)                                 ___     Dec 1   Not started  ___
+10  Run summary output (Part 5)                                 Dom     Dec 1   Completed    Updated PythonFiles/main.py
 11  Extra credit: bar chart or published-data cross-check       ___     Dec 2   Not started  ___
 12  Report first draft (all sections)                           ___     Dec 3   Not started  ___
 13  Answer the five Section 8 questions from the data           All     Dec 3   Not started  ___
