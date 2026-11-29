@@ -14,3 +14,4 @@ class Player:
         self.consecutive_doubles = 0
         # Count of held Get Out of Jail Free cards
         self.jail_free_cards = 0
+        self.jail_free_sources = []

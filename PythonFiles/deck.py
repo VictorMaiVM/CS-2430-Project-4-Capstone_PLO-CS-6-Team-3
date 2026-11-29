@@ -30,10 +30,10 @@ class Deck:
             random.shuffle(self.draw_pile)
 
         card = self.draw_pile.pop(0)
-        if card != "GET_OUT_OF_JAIL":
+        if card != "Get Out of Jail Free":
             self.discard_pile.append(card)
         return card
 
     # Returns a Get Out of Jail Free card back to the discard pile.
     def return_jail_card(self):
-        self.discard_pile.append("GET_OUT_OF_JAIL")
+        self.discard_pile.append("Get Out of Jail Free")
