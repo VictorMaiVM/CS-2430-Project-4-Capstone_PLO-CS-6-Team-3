@@ -70,13 +70,13 @@ Design artifacts for /docs (pick at least 2):
 1   Create repo, give instructor viewer access, add /docs       All     Nov 18  Not started  Commit #a25aff5
 2   Finalize roles and Section 3 decisions                      All     Nov 19  Completed     ___
 3   Finish Project Plan                                         Erich   Nov 19  Completed    Commit #29b2f07
-4   Finish Pseudocode                                           ___     Nov 19  Not started  ___
-4   Board and square data structures (Part 1)                   ___     Nov 21  Not started  ___
-5   Chance/Community Chest decks with discard and reshuffle     ___     Nov 22  Not started  ___
-6   Turn engine: dice, doubles, movement, cards (Part 2)        ___     Nov 25  Not started  ___
+4   Finish Pseudocode                                           Victor  Nov 19  Completed    Commit #e1bd772
+4   Board and square data structures (Part 1)                   Victor  Nov 21  Completed    Commit #361330b
+5   Chance/Community Chest decks with discard and reshuffle     Victor  Nov 22  Completed    Commit #361330b
+6   Turn engine: dice, doubles, movement, cards (Part 2)        Victor  Nov 25  Completed    Commit #361330b
 7   Unit tests for edge cases in Test Plan                      Dom     Nov 25  InProgress   PythonFiles/test_project4.py (16/18 passed)
 8   Jail strategies A and B (Part 3)                        Dom/Victor  Nov 27  Completed    engine.py; jail tests passed after fixes
-9   Batch runner and CSV output for 80 datasets (Part 4)        ___     Nov 29  Not started  ___
+9   Batch runner and CSV output for 80 datasets (Part 4)        Victor  Nov 29  Completed    Commit #361330b
 10  Run summary output (Part 5)                                 Dom     Dec 1   Completed    Updated PythonFiles/main.py
 11  Extra credit: bar chart or published-data cross-check       ___     Dec 2   Not started  ___
 12  Report first draft (all sections)                           ___     Dec 3   Not started  ___
