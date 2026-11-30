@@ -68,7 +68,7 @@ Design artifacts for /docs (pick at least 2):
 #   Task                                                        Owner   Target  Status       Evidence
 --  ----------------------------------------------------------  ------  ------  -----------  --------
 1   Create repo, give instructor viewer access, add /docs       All     Nov 18  Not started  Commit #a25aff5
-2   Finalize roles and Section 3 decisions                      All     Nov 19  Completed     ___
+2   Finalize roles and Section 3 decisions                      All     Nov 19  Completed    discord messages
 3   Finish Project Plan                                         Erich   Nov 19  Completed    Commit #29b2f07
 4   Finish Pseudocode                                           Victor  Nov 19  Completed    Commit #e1bd772
 4   Board and square data structures (Part 1)                   Victor  Nov 21  Completed    Commit #361330b
