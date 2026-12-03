@@ -152,8 +152,6 @@ class MonopolySimulation:
             self.execute_chest_card(card)
             return
 
-        self.board[self.player.position].landing_count += 1
-
     # Executes the effect of a drawn Chance card.
     def execute_chance_card(self, card):
         if "Advance to Go" in card:
@@ -261,7 +259,6 @@ class MonopolySimulation:
                 if self.player.consecutive_doubles == 3:
                     self.send_to_jail()
                     self.board[10].landing_count += 1
-                    self.total_moves += 1
                     break
             else:
                 self.player.consecutive_doubles = 0
