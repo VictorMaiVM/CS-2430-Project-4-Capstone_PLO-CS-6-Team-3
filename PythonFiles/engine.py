@@ -135,6 +135,8 @@ class MonopolySimulation:
     def apply_square_effect(self):
         sq = self.board[self.player.position]
 
+        sq.landing_count += 1
+
         if sq.square_type == "GoToJail":
             self.send_to_jail()
             self.board[self.player.position].landing_count += 1
@@ -188,8 +190,6 @@ class MonopolySimulation:
             # Remember which deck the card came from.
             self.player.jail_free_sources.append("Chance")
 
-            self.board[self.player.position].landing_count += 1
-
         elif "nearest Railroad" in card:
             pos = self.player.position
 
@@ -215,8 +215,8 @@ class MonopolySimulation:
             self.board[self.player.position].landing_count += 1
 
         else:
-            # Cash-only cards do not move the player; record landing on Chance square
-            self.board[self.player.position].landing_count += 1
+            # Cash-only cards do not move the player.
+            pass
 
     # Executes the effect of a drawn Community Chest card.
     def execute_chest_card(self, card):
@@ -234,11 +234,9 @@ class MonopolySimulation:
             # Remember which deck the card came from.
             self.player.jail_free_sources.append("CommunityChest")
 
-            self.board[self.player.position].landing_count += 1
-
         else:
-            # Cash-only cards do not move the player; record landing on Community Chest square
-            self.board[self.player.position].landing_count += 1
+            # Cash-only cards do not move the player.
+            pass
 
     # Simulates a single complete player turn.
     def take_turn(self):
@@ -252,21 +250,30 @@ class MonopolySimulation:
             self.total_moves += 1
             return
 
-        d1, d2, is_double = self.roll_dice()
+        self.player.consecutive_doubles = 0
 
-        # Keep the team's current doubles approach.
-        if is_double:
-            self.player.consecutive_doubles += 1
+        while True:
+            d1, d2, is_double = self.roll_dice()
 
-            if self.player.consecutive_doubles == 3:
-                self.send_to_jail()
-                self.board[10].landing_count += 1
-                self.total_moves += 1
-                return
-        else:
-            self.player.consecutive_doubles = 0
+            if is_double:
+                self.player.consecutive_doubles += 1
 
-        self.move_player(d1 + d2)
+                if self.player.consecutive_doubles == 3:
+                    self.send_to_jail()
+                    self.board[10].landing_count += 1
+                    self.total_moves += 1
+                    break
+            else:
+                self.player.consecutive_doubles = 0
+
+            self.move_player(d1 + d2)
+
+            if self.player.in_jail:
+                break
+
+            if not is_double:
+                break
+
         self.total_moves += 1
 
     # Runs simulation up to target_turns.
