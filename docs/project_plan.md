@@ -24,25 +24,39 @@ Dominique Frank - Verification lead
 =================== 3. Scope and Decisions =========================
 In scope: movement, dice and doubles, Chance and Community Chest movement effects, 
 Jail and Go to Jail, Get Out of Jail Free cards, landing counts, batch runs, summary output, report, screencast.
+
 Out of scope: money, auctions, property purchases, rent, trading, multiple players.
-Decisions to record (fill in once the team agrees):
-Question                                                            Our decision
---------------------------------------------------------------------------
-Board indexing                                                      0–39; GO = 0, Jail = 10, Go to Jail = 30
-___
-Landing counted once per turn or 
-         once per roll when doubles occur?
-___
-Is each turn spent sitting in Jail counted as a landing?
-___
-Are the 1k / 10k / 100k / 1M results 
-      snapshots of one run or separate runs?
-___
-Does Go to Jail (30) ever receive a count?
-___
-Get Out of Jail Free card handling
-___
-Random number source and seeding
+
+Decisions:
+
+Question                                                         Our decision
+-------------------------------------------------------------------------------------------------------------------
+Board indexing?                                                  0–39; GO = 0, Jail = 10, Go to Jail = 30
+___________________________________________________________________________________________________________________
+Landing counted once per turn or                                 Landings are only counted once per turn and only
+    once per roll when doubles occur?                               the final square landed on is counted.
+___________________________________________________________________________________________________________________
+Is each turn spent sitting in Jail                               Yes, if strategy B fails to roll doubles to get
+    counted as a landing?                                           out of jail, then that is counted as a turn
+                                                                    and the final square is still jail.
+___________________________________________________________________________________________________________________
+Are the 1k / 10k / 100k / 1M results                             Separate runs. Ten simulations are ran for each
+    snapshots of one run or separate runs?                          n value and each jail strategy. The simulation
+                                                                    is reset between runs.
+___________________________________________________________________________________________________________________
+Does Go to Jail (30) ever receive a count?                       No, landing on Go to Jail moves the player to Jail
+                                                                    and so their turn ends in Jail.
+___________________________________________________________________________________________________________________
+Get Out of Jail Free card handling                               If drawn, the card is removed from the deck and is
+                                                                    held by the player. If the player is in Jail
+                                                                    and is in possession of a Get out of Jail Free
+                                                                    card, it is used for either strategies. The
+                                                                    card has a source variable to remember which
+                                                                    discard pile to go into to be reshuffled later.
+___________________________________________________________________________________________________________________
+Random number source and seeding                                 Python's random module is used for dice rolls and
+                                                                    deck shuffling. No seeding is done so each
+                                                                    simulation is independent and random.
 
 
 
