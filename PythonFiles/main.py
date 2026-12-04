@@ -19,6 +19,9 @@ def run_batch_experiments():
     # Stores the final results for comparing both strategies.
     final_results = {}
 
+    # Stores percentages from all runs for convergence analysis.
+    all_results = {}
+
     for strategy in strategies:
         print(f"\n--- Running Strategy {strategy} ---")
         sim = MonopolySimulation(jail_strategy=strategy)
@@ -29,16 +32,23 @@ def run_batch_experiments():
             # Tracks total landings across all 10 runs.
             total_counts = [0] * 40
 
+            run_percentages = []
+
             for run_idx in range(1, 11):
                 sim.reset_simulation()
                 sim.run_simulation(n)
 
-                # Collect results from the million-turn runs.
-                if n == 1000000:
-                    total_counts = [
-                        a + sq.landing_count
-                        for a, sq in zip(total_counts, sim.board)
-                    ]
+                percentages = [
+                    (sq.landing_count / n) * 100
+                    for sq in sim.board
+                ]
+
+                run_percentages.append(percentages)
+
+                total_counts = [
+                    total + sq.landing_count
+                    for total, sq in zip(total_counts, sim.board)
+                ]
 
                 filename = f"output_data/strategy_{strategy}_n_{n}_run_{run_idx}.csv"
 
@@ -60,42 +70,78 @@ def run_batch_experiments():
                             pct
                         ])
 
-            # Find the most landed-on squares for each strategy.
-            if n == 1000000:
-                final_results[strategy] = [
-                    count / (10 * n) * 100
-                    for count in total_counts
-                ]
+            # Save all 10 runs for the strategy and simulation size.
+            all_results[(strategy, n)] = run_percentages
 
+            # Verify that one final landing was recorded per turn.
+            actual_landings = sum(total_counts)
+            expected_landings = 10 * n
+
+            print(
+                f"Total landings: {actual_landings:,} "
+                f"(Expected: {expected_landings:,})"
+            )
+
+            if actual_landings != expected_landings:
                 print(
-                    f"\nTop 5 landed-on squares for Strategy {strategy}:"
+                    "WARNING: Landing counts do not match turns."
+                )
+
+            # Calculate the average landing percentages across all 10 runs.
+            aggregate_percentages = [
+                count / (10 * n) * 100
+                for count in total_counts
+            ]
+
+            # Show the most-landed-on squares for the two largest simulations.
+            if n in (100000, 1000000):
+                print(
+                    f"\nTop 5 landed-on squares for "
+                    f"Strategy {strategy}, n = {n:,}:"
                 )
 
                 top_five = sorted(
                     range(40),
-                    key=lambda i: final_results[strategy][i],
+                    key=lambda i: aggregate_percentages[i],
                     reverse=True
                 )[:5]
 
                 for i in top_five:
                     print(
                         f"  {sim.board[i].name}: "
-                        f"{final_results[strategy][i]:.3f}%"
+                        f"{aggregate_percentages[i]:.3f}%"
                     )
 
-                # Check whether landing totals match the turn counts.
-                actual_landings = sum(total_counts)
-                expected_landings = 10 * n
+            # Save the million-turn results for the final A vs. B comparison.
+            if n == 1000000:
+                final_results[strategy] = aggregate_percentages
 
-                print(
-                    f"Total landings: {actual_landings:,} "
-                    f"(Expected: {expected_landings:,})"
-                )
+    # Summarize run-to-run variation for Strategy A at each n.
+    print("\n--- Strategy A Convergence Summary ---")
 
-                if actual_landings != expected_landings:
-                    print(
-                        "WARNING: Landing counts do not match turns."
-                    )
+    for n in n_turns:
+        runs = all_results[("A", n)]
+
+        square_ranges = []
+
+        for square_index in range(40):
+            values = [
+                run[square_index]
+                for run in runs
+            ]
+
+            square_ranges.append(
+                max(values) - min(values)
+            )
+
+        largest_range = max(square_ranges)
+        largest_index = square_ranges.index(largest_range)
+
+        print(
+            f"n = {n:,}: largest run-to-run range = "
+            f"{largest_range:.3f} percentage points "
+            f"({sim.board[largest_index].name})"
+        )
 
     # Compare the final landing percentages for both strategies.
     if "A" in final_results and "B" in final_results:

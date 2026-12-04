@@ -70,61 +70,85 @@ class MonopolySimulation:
         self.player.jail_turns = 0
         self.player.consecutive_doubles = 0
 
+    # Uses and returns a Get Out of Jail Free card.
+    def use_jail_free_card(self):
+        self.player.jail_free_cards -= 1
+        source = self.player.jail_free_sources.pop(0)
+
+        if source == "Chance":
+            self.chance_deck.return_jail_card()
+        else:
+            self.chest_deck.return_jail_card()
+
+        self.player.in_jail = False
+        self.player.jail_turns = 0
+        self.player.consecutive_doubles = 0
+
+    # Executes normal dice rolls for a player who is already free from Jail.
+    def execute_normal_rolls(self):
+        self.player.consecutive_doubles = 0
+
+        while True:
+            d1, d2, is_double = self.roll_dice()
+
+            if is_double:
+                self.player.consecutive_doubles += 1
+
+                # On the third consecutive double, the player goes directly to Jail and does not move by the third dice total.
+                if self.player.consecutive_doubles == 3:
+                    self.send_to_jail()
+                    return
+            else:
+                self.player.consecutive_doubles = 0
+
+            self.move_player(d1 + d2)
+
+            # Being sent to Jail ends the turn.
+            if self.player.in_jail:
+                return
+
+            # A non-double ends the complete turn.
+            if not is_double:
+                return
+
     # Handles player turn execution while in jail based on strategy A or B.
     def handle_jail_turn(self):
 
         # Use a Get Out of Jail Free card if available.
         if self.player.jail_free_cards > 0:
-            self.player.jail_free_cards -= 1
+            self.use_jail_free_card()
+            self.execute_normal_rolls()
+            return
 
-            # Return the card to the correct deck.
-            source = self.player.jail_free_sources.pop(0)
-
-            if source == "Chance":
-                self.chance_deck.return_jail_card()
-            else:
-                self.chest_deck.return_jail_card()
-
-            self.player.in_jail = False
-            self.player.jail_turns = 0
-            self.player.consecutive_doubles = 0
-
-            d1, d2, _ = self.roll_dice()
-            self.move_player(d1 + d2)
-            return True
-
-        # Strategy B leaves on the fourth turn
-        # after three failed doubles attempts.
-        if self.jail_strategy == "B" and self.player.jail_turns == 3:
-            self.player.in_jail = False
-            self.player.jail_turns = 0
-            self.player.consecutive_doubles = 0
-
-            d1, d2, _ = self.roll_dice()
-            self.move_player(d1 + d2)
-            return True
-
-        d1, d2, is_double = self.roll_dice()
-
-        # Strategy A leaves immediately.
+        # Strategy A pays before rolling and leaves Jail immediately.
         if self.jail_strategy == "A":
             self.player.in_jail = False
             self.player.jail_turns = 0
             self.player.consecutive_doubles = 0
-            self.move_player(d1 + d2)
-            return True
+            self.execute_normal_rolls()
+            return
 
-        # Strategy B leaves if doubles are rolled.
-        if is_double:
-            self.player.in_jail = False
-            self.player.jail_turns = 0
-            self.player.consecutive_doubles = 0
-            self.move_player(d1 + d2)
-            return True
+        # Strategy B attempts to roll doubles for up to three Jail turns.
+        if self.player.jail_turns < 3:
+            d1, d2, is_double = self.roll_dice()
 
-        # Failed doubles attempt.
-        self.player.jail_turns += 1
-        return False
+            # Doubles escapes Jail and move the player. No additional roll given.
+            if is_double:
+                self.player.in_jail = False
+                self.player.jail_turns = 0
+                self.player.consecutive_doubles = 0
+                self.move_player(d1 + d2)
+                return
+
+            # The player remains in Jail after an unsuccessful attempt.
+            self.player.jail_turns += 1
+            return
+
+        # The player pays to escape before rolling.
+        self.player.in_jail = False
+        self.player.jail_turns = 0
+        self.player.consecutive_doubles = 0
+        self.execute_normal_rolls()
 
     # Moves player forward by specified steps, wrapping around the 40 squares.
     def move_player(self, steps):
@@ -135,11 +159,8 @@ class MonopolySimulation:
     def apply_square_effect(self):
         sq = self.board[self.player.position]
 
-        sq.landing_count += 1
-
         if sq.square_type == "GoToJail":
             self.send_to_jail()
-            self.board[self.player.position].landing_count += 1
             return
 
         if sq.square_type == "Chance":
@@ -152,35 +173,34 @@ class MonopolySimulation:
             self.execute_chest_card(card)
             return
 
+    # Moves the player to a specific square and resolves that square.
+    def move_to_square(self, position):
+        self.player.position = position
+        self.apply_square_effect()
+
     # Executes the effect of a drawn Chance card.
     def execute_chance_card(self, card):
         if "Advance to Go" in card:
-            self.player.position = 0
-            self.board[0].landing_count += 1
+            self.move_to_square(0)
 
         elif "Illinois Avenue" in card:
-            self.player.position = 24
-            self.board[24].landing_count += 1
+            self.move_to_square(24)
 
         elif "St. Charles Place" in card:
-            self.player.position = 11
-            self.board[11].landing_count += 1
+            self.move_to_square(11)
 
         elif "Reading Railroad" in card:
-            self.player.position = 5
-            self.board[5].landing_count += 1
+            self.move_to_square(5)
 
         elif "Boardwalk" in card:
-            self.player.position = 39
-            self.board[39].landing_count += 1
+            self.move_to_square(39)
 
         elif "Go to Jail" in card:
             self.send_to_jail()
-            self.board[10].landing_count += 1
 
         elif "Go Back 3 Spaces" in card:
-            self.player.position = (self.player.position - 3) % 40
-            self.apply_square_effect()
+            destination = (self.player.position - 3) % 40
+            self.move_to_square(destination)
 
         elif "Get Out of Jail Free" in card:
             self.player.jail_free_cards += 1
@@ -192,25 +212,25 @@ class MonopolySimulation:
             pos = self.player.position
 
             if pos > 35 or pos < 5:
-                self.player.position = 5
+                destination = 5
             elif 5 <= pos < 15:
-                self.player.position = 15
+                destination = 15
             elif 15 <= pos < 25:
-                self.player.position = 25
+                destination = 25
             else:
-                self.player.position = 35
+                destination = 35
 
-            self.board[self.player.position].landing_count += 1
+            self.move_to_square(destination)
 
         elif "nearest Utility" in card:
             pos = self.player.position
 
             if 12 <= pos < 28:
-                self.player.position = 28
+                destination = 28
             else:
-                self.player.position = 12
+                destination = 12
 
-            self.board[self.player.position].landing_count += 1
+            self.move_to_square(destination)
 
         else:
             # Cash-only cards do not move the player.
@@ -219,12 +239,10 @@ class MonopolySimulation:
     # Executes the effect of a drawn Community Chest card.
     def execute_chest_card(self, card):
         if "Advance to Go" in card:
-            self.player.position = 0
-            self.board[0].landing_count += 1
+            self.move_to_square(0)
 
         elif "Go to Jail" in card:
             self.send_to_jail()
-            self.board[10].landing_count += 1
 
         elif "Get Out of Jail Free" in card:
             self.player.jail_free_cards += 1
@@ -239,38 +257,12 @@ class MonopolySimulation:
     # Simulates a single complete player turn.
     def take_turn(self):
         if self.player.in_jail:
-            released = self.handle_jail_turn()
+            self.handle_jail_turn()
+        else:
+            self.execute_normal_rolls()
 
-            if not released:
-                # Record Jail as the final position for this turn.
-                self.board[10].landing_count += 1
-
-            self.total_moves += 1
-            return
-
-        self.player.consecutive_doubles = 0
-
-        while True:
-            d1, d2, is_double = self.roll_dice()
-
-            if is_double:
-                self.player.consecutive_doubles += 1
-
-                if self.player.consecutive_doubles == 3:
-                    self.send_to_jail()
-                    self.board[10].landing_count += 1
-                    break
-            else:
-                self.player.consecutive_doubles = 0
-
-            self.move_player(d1 + d2)
-
-            if self.player.in_jail:
-                break
-
-            if not is_double:
-                break
-
+        # Record the final resolved square for this complete turn.
+        self.board[self.player.position].landing_count += 1
         self.total_moves += 1
 
     # Runs simulation up to target_turns.
