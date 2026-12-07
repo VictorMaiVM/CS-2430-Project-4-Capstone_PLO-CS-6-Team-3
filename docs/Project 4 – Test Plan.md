@@ -1,4 +1,4 @@
-# **Project 4 – Test Plan and Results**
+# Project 4 – Test Plan and Results
 
 **Team:** Team 3  
 **Course:** CS 2430-502  
@@ -9,7 +9,7 @@
 
 For this project, I tested the Monopoly simulation to make sure the board, cards, movement, and jail strategies were working correctly. I also checked the simulation results to make sure the program was collecting the right data.
 
-After the first round of testing, we made some smaller changes to fix issues with Jail, landing counts, and card handling. I then ran the updated tests again.
+After the first round of testing, we made some smaller changes to fix issues with Jail, landing counts, and card handling. Victor also updated the doubles logic, and I ran the tests again to make sure everything was working correctly.
 
 ## **2\. Board and Card Tests**
 
@@ -59,17 +59,17 @@ Result: PASS
 
 Expected: Rolling doubles allows another roll during the same turn.
 
-Actual: The player moves correctly, but the next roll is handled as a separate turn.
+Actual: Victor updated the doubles logic so the player now gets another roll within the same turn. The updated test passed.
 
-Result: FAIL
+Result: PASS
 
 **Test 7: Three Doubles**
 
 Expected: Rolling doubles three times in the same turn sends the player to Jail.
 
-Actual: The program tracks consecutive doubles across separate turns instead of handling them in one turn.
+Actual: After the update, the program correctly sent the player to Jail after three consecutive doubles in the same turn.
 
-Result: FAIL
+Result: PASS
 
 **Test 8: Go to Jail**
 
@@ -93,7 +93,7 @@ Result: PASS
 
 Expected: The player leaves Jail immediately on their next turn.
 
-Actual: The player left Jail and moved using one dice roll after the fix.
+Actual: The player left Jail and moved correctly using the controlled dice roll in the test.
 
 Result: PASS
 
@@ -135,7 +135,7 @@ Result: PASS
 
 Expected: 10 runs for each strategy, giving us 80 datasets total.
 
-Actual: The batch-output test confirmed all 80 datasets were generated.
+Actual: The batch-output test confirmed the program was set up to generate all 80 datasets using a simplified test simulation.
 
 Result: PASS
 
@@ -166,21 +166,21 @@ Result: PASS
 ## **6\. Final Test Results**
 
 **Total Tests:** 18  
-**Passed:** 16  
-**Failed:** 2  
+**Passed:** 18  
+**Failed:** 0  
 **Not Tested:** 0
 
 The first round of testing had 9 passing and 9 failing tests. After making some smaller changes to the code, we improved the results to 16 passing and 2 failing.
 
 Most of the problems were related to extra dice rolls when leaving Jail, landing counts, and Get Out of Jail Free cards.
 
-The remaining two failures are related to how doubles are handled.
+Victor then updated the doubles logic to handle multiple rolls within the same turn. After running the tests again, all 18 tests passed.
 
 ## **7\. Issues and Team Discussion**
 
-We discussed how doubles should work since our simulation only has one player. Victor wanted to keep the current approach where each dice roll is handled separately, even if doubles are rolled.
+We discussed how doubles should work since our simulation only has one player. Originally, the code handled each dice roll as a separate turn, even when doubles were rolled.
 
-We decided to leave that part of the code alone for now rather than changing the turn system.
+After reviewing the assignment requirements, we decided to update the code so doubles happen within one complete turn. We also agreed to count only the final square after the turn is finished.
 
 We also discussed whether turns spent in Jail should count as landings. Originally, the program didn't count unsuccessful Jail turns because the player wasn't moving. We changed this so the landing totals would match the number of simulated turns.
 
@@ -188,9 +188,9 @@ The other fixes were mostly smaller changes to the Jail strategies, card handlin
 
 ## **8\. Final Notes**
 
-Overall, the updated program passed 16 of the 18 tests. The board, cards, jail strategies, and simulation output passed the updated automated checks.
+Overall, the updated program passed all 18 automated tests. The board, cards, movement, jail strategies, and simulation output all passed the updated checks.
 
-The only remaining issues are the two doubles tests, which relate to how our team decided to handle turns in the single-player simulation. This approach is different from the assignment's complete-turn rule.
+The last two issues with doubles were fixed by updating how rolls are handled within a complete turn. This helped make sure our simulation followed the project requirements more closely.
 
-The updated test results give us a better idea of which parts of the program are working and what differences still need to be documented before submission.
+The final testing results show that the changes improved the program from 9 passing tests originally to 18 passing tests after the updates.
 
