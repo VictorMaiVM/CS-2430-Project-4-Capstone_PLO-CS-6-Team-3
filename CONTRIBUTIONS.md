@@ -1,65 +1,74 @@
 # Contributions
 
-**Team:** Team 3
-**Course:** CS 2430, section 502
-**Project:** Programming Project 4 (Capstone) - Fall 2026
+Team: Team 3
+Course: CS 2430, section 502
+Project: Programming Project 4 (Capstone) - Fall 2026
 
 ## Role Assignments
 
-Each member holds a different role than in Project 3.
-
-| Member          | Project 4 role     |
-| --------------- | ------------------ |
-| Dominique Frank | Verification Lead  |
-| Victor Mai      | Implementation Lead|
-| Erich Mundt     | Communications Lead|
+| Member          | Project 4 role      |
+| --------------- | ------------------- |
+| Dominique Frank | Verification Lead   |
+| Victor Mai      | Implementation Lead |
+| Erich Mundt     | Communications Lead |
 
 Role definitions:
 
-- **Implementation Lead:** core implementation, integration, main branch health.
-- **Verification Lead:** test plan, edge cases, verification evidence.
-- **Communications Lead:** report assembly, run instructions, deliverable packaging, presentation-quality outputs.
-
-## Contributions by Member
-
-For each person, list what they owned and where to find the evidence (commit, PR, issue, file, or function).
+- Implementation Lead: core implementation, integration, main branch health.
+- Verification Lead: test plan, edge cases, verification evidence.
+- Communications Lead: report assembly, run instructions, deliverable packaging, presentation-quality outputs.
 
 ### Dominique Frank
 
-| Responsibility                 | Evidence pointer                         |
-| ------------------------------ | ---------------------------------------- |
-| ___                            | ___                                      |
-| ___                            | ___                                      |
+GitHub: D0M, DMF-Offb
+
+| Responsibility                                          | Evidence pointer                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| Wrote the unit tests for the simulation                 | PythonFiles/test_project4.py; commits ae1b1a1, 9311d70        |
+| Ran the tests and updated code and tester together      | Commits ae1b1a1, 9311d70 ("16/18 passed"); merge cc205be      |
+| Added project files to the repository                   | Commit 2c495a0 ("Add files via upload")                       |
+| Located bugs and fixed issues in the code               | add 1-2 specific bugs and the commit or function              |
 
 ### Victor Mai
 
-| Responsibility                 | Evidence pointer                         |
-| ------------------------------ | ---------------------------------------- |
-| ___                            | ___                                      |
-| ___                            | ___                                      |
+GitHub: VictorMaiVM
+
+| Responsibility                                          | Evidence pointer                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| Created the repository                                  | Commit a25aff5 (Initial commit)                               |
+| Wrote the complete simulation code                      | Commit 361330b ("Completed Monopoly Simulation"); PythonFiles/|
+| Wrote the pseudocode                                    | docs/pseudocode.md; commit e1bd772                            |
+| Revised turn logic so consecutive doubles count as one turn | PythonFiles/engine.py; commits 498ce69, 599e28e           |
+| Fixed landing count to record only the final landing of each turn | PythonFiles/engine.py, main.py; commit 67b388c      |
+| Updated the project plan                                | docs/project_plan.md; commits c547981, 7b5b552                |
 
 ### Erich Mundt
 
-| Responsibility                 | Evidence pointer                         |
-| ------------------------------ | ---------------------------------------- |
-| ___                            | ___                                      |
-| ___                            | ___                                      |
+GitHub: Wr3stl3r
+
+| Responsibility                                          | Evidence pointer                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| Created the project plan                                | docs/project_plan.md; commits 9c87ffe, 3b7d97a, 29b2f07       |
+| Assigned the roles and maintained the task breakdown    | Commits b208098, 97ebaa5, 981a5db, b9303ff, d9dc240           |
+| Wrote the README                                        | README.md; commit e3fafd5                                     |
+| Created the first draft of this contributions file      | CONTRIBUTIONS.md; commit d288564                              |
+| Kept the team on its deadlines                          | Project plan; team communication                              |
+| Wrote the team report and analyzed the results          | Team report(Submitted on canvas as a pdf)                     |
 
 ## Deliverable Ownership
 
-| Deliverable                                | Owner(s)     | Evidence pointer |
-| ------------------------------------------ | ------------ | ---------------- |
-| Board and data structures (board.py)       | ___          | ___              |
-| Chance / Community Chest decks (deck.py)   | ___          | ___              |
-| Player state (player.py)                   | ___          | ___              |
-| Turn engine and movement rules (engine.py) | ___          | ___              |
-| Jail strategies A and B (engine.py)        | ___          | ___              |
-| Batch runner and CSV output (main.py)      | ___          | ___              |
-| Comparative run summary (Part 5)           | ___          | ___              |
-| Unit tests and verification evidence       | ___          | ___              |
-| Project Plan and design artifacts (docs/)  | ___          | ___              |
-| Team report                                | ___          | ___              |
-| README                                     | ___          | ___              |
-| Extra credit (chart or cross-validation)   | ___          | ___              |
-| Screencast                                 | All members  | ___              |
-| Packaging (zip, file naming)               | ___          | ___              |
+| Deliverable                                | Owner(s)     | Evidence pointer                                   |
+| ------------------------------------------ | ------------ | -------------------------------------------------- |
+| Board and data structures (board.py)       | Victor Mai   | PythonFiles/board.py; commit 361330b               |
+| Chance / Community Chest decks (deck.py)   | Victor Mai   | PythonFiles/deck.py; commit 361330b                |
+| Player state (player.py)                   | Victor Mai   | PythonFiles/player.py; commit 361330b              |
+| Turn engine and movement rules (engine.py) | Victor Mai   | PythonFiles/engine.py; commits 498ce69, 599e28e, 67b388c |
+| Jail strategies A and B (engine.py)        | Victor Mai   | handle_jail_turn in PythonFiles/engine.py          |
+| Batch runner and CSV output (main.py)      | Victor Mai   | PythonFiles/main.py; commit 67b388c                |
+| Comparative run summary (Part 5)           |              | add commit                     |
+| Unit tests and verification evidence       | Dominique Frank | PythonFiles/test_project4.py; commits ae1b1a1, 9311d70 |
+| Project Plan and design artifacts (docs/)  | Erich Mundt (plan); Victor Mai (pseudocode) | docs/project_plan.md; docs/pseudocode.md |
+| Team report                                | Erich Mundt  | [add file name]                                    |
+| README                                     | Erich Mundt  | README.md; commit e3fafd5                          |
+| Screencast                                 | All members  | Submitted on Canvas                                |
+| Packaging (zip, file naming)               | Erich Mundt  | Submitted on Canvas                                |
