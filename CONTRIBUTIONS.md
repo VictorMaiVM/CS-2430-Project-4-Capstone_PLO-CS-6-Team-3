@@ -25,9 +25,12 @@ GitHub: D0M, DMF-Offb
 | Responsibility                                          | Evidence pointer                                              |
 | ------------------------------------------------------- | ------------------------------------------------------------- |
 | Wrote the unit tests for the simulation                 | PythonFiles/test_project4.py; commits ae1b1a1, 9311d70        |
-| Ran the tests and updated code and tester together      | Commits ae1b1a1, 9311d70 ("16/18 passed"); merge cc205be      |
+| Ran the tests and updated code and tester together      | Commits ae1b1a1, 9311d70; merge cc205be                       |
 | Added project files to the repository                   | Commit 2c495a0 ("Add files via upload")                       |
-| Located bugs and fixed issues in the code               | add 1-2 specific bugs and the commit or function              |
+| Located bugs and fixed issues in the code               | PythonFiles/engine.py; handle_jail_turn() and take_turn()     |
+| Helped fix Get Out of Jail Free card handling           | PythonFiles/deck.py, player.py, engine.py                     |
+| Added the comparative run summary for both strategies   | PythonFiles/main.py; run_batch_experiments()                  |
+| Updated the test plan and verified the final code with 18/18 tests passing| docs/test_plan.md; PythonFiles/test_project4.py |
 
 ### Victor Mai
 
@@ -65,7 +68,7 @@ GitHub: Wr3stl3r
 | Turn engine and movement rules (engine.py) | Victor Mai   | PythonFiles/engine.py; commits 498ce69, 599e28e, 67b388c |
 | Jail strategies A and B (engine.py)        | Victor Mai   | handle_jail_turn in PythonFiles/engine.py          |
 | Batch runner and CSV output (main.py)      | Victor Mai   | PythonFiles/main.py; commit 67b388c                |
-| Comparative run summary (Part 5)           |              | add commit                     |
+| Comparative run summary (Part 5)           | Dominique Frank | PythonFiles/main.py; top 5 results, strategy comparison, landing-count check |
 | Unit tests and verification evidence       | Dominique Frank | PythonFiles/test_project4.py; commits ae1b1a1, 9311d70 |
 | Test Plan                                  | Dominique Frank | docs/test_plan.md                               |
 | Project Plan and design artifacts (docs/)  | Erich Mundt (plan); Victor Mai (pseudocode) | docs/project_plan.md; docs/pseudocode.md |
