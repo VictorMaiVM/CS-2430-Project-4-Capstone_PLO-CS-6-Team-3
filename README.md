@@ -67,7 +67,7 @@ CSV files
 All results are saved in the output_data/ folder. There is one CSV file per dataset (80 in total), named:
 
 
-strategy_<A or B>_n_<n>_run_<1-10>.csv
+strategy_(A or B)_n_run_(1-10).csv
 
 
 For example, strategy_A_n_1000000_run_3.csv is run 3 of Strategy A at 1,000,000 turns.
