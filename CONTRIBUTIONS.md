@@ -72,7 +72,7 @@ GitHub: Wr3stl3r
 | Unit tests and verification evidence       | Dominique Frank | PythonFiles/test_project4.py; commits ae1b1a1, 9311d70 |
 | Test Plan                                  | Dominique Frank | docs/test_plan.md                               |
 | Project Plan and design artifacts (docs/)  | Erich Mundt (plan); Victor Mai (pseudocode) | docs/project_plan.md; docs/pseudocode.md |
-| Team report                                | Erich Mundt  | [add file name]                                    |
+| Team report                                | Erich Mundt  | Submitted on Canvas as PDF                         |
 | README                                     | Erich Mundt  | README.md; commit e3fafd5                          |
 | Screencast                                 | All members  | Submitted on Canvas                                |
 | Packaging (zip, file naming)               | Erich Mundt  | Submitted on Canvas                                |
