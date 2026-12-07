@@ -92,15 +92,14 @@ Design artifacts for /docs (pick at least 2):
 8   Jail strategies A and B (Part 3)                        Dom/Victor  Nov 27  Completed    engine.py; jail tests passed after fixes
 9   Batch runner and CSV output for 80 datasets (Part 4)        Victor  Nov 29  Completed    Commit #361330b
 10  Run summary output (Part 5)                                 Dom     Dec 1   Completed    Updated PythonFiles/main.py
-11  Extra credit: bar chart or published-data cross-check       ___     Dec 2   Not started  ___
-12  Report first draft (all sections)                           ___     Dec 3   Not started  ___
-13  Answer the five Section 8 questions from the data           All     Dec 3   Not started  ___
-14  Report revision, spell-check, caption check                 ___     Dec 4   Not started  ___
-15  README with build/run instructions                          ___     Dec 4   Not started  ___
-16  CONTRIBUTIONS.md with evidence pointers                     ___     Dec 4   Not started  ___
-17  Screencast recorded, every member speaks                    All     Dec 5   Not started  ___
-18  Package zip (report stays outside the zip)                  ___     Dec 5   Not started  ___
-19  Submit everything on Canvas                                 ___     Dec 6   Not started  ___
+11  Report first draft (all sections)                           Erich   Dec 3   Completed  
+12  Answer the five Section 8 questions from the data           All     Dec 3   Completed  
+13  Report revision, spell-check, caption check                 Erich   Dec 4   Completed  
+14  README with build/run instructions                          Erich   Dec 4   Completed  
+15  CONTRIBUTIONS.md with evidence pointers                     All     Dec 4  Completed
+16  Screencast recorded, every member speaks                    All     Dec 5   Not started  
+17  Package zip (report stays outside the zip)                  Erich   Dec 5   Not started  
+18  Submit everything on Canvas                                 Erich   Dec 6   Not started  
 
 Weekly Status Reports and the End-of-Project Peer Review are submitted separately on Canvas.
 
